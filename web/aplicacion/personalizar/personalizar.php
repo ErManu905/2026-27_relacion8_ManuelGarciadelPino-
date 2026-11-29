@@ -2,6 +2,18 @@
 
 require_once(dirname(__FILE__) . "/../../cabecera.php");
 
+// Comprobar si el usuario está registrado
+if (!$access->hayUsuario()) {
+    header("Location: /aplicacion/acceso/login.php");
+    exit;
+}
+
+// Comprobar los permisos
+if (!$access->puedePermiso(1)) {
+    paginaError("permiso para cambiar los colores denegado.");
+    exit;
+}
+
 // Colores por defecto
 $backgroundColor = "white";
 $textColor = "black";
@@ -14,12 +26,12 @@ if (isset($_COOKIE["colorTexto"]) && in_array($_COOKIE["colorTexto"], TEXTCOLOR)
 if (isset($_POST["save"])) {
     if (isset($_POST["backgroundColor"]) && in_array($_POST["backgroundColor"], BACKGROUNDCOLOR)) {
         $backgroundColor = $_POST["backgroundColor"];
-        setcookie("colorFondo", $backgroundColor, time() + 31536000, "/");
+        setcookie("backgroundColor", $backgroundColor, time() + 31536000, "/");
     }
 
     if (isset($_POST["textColor"]) && in_array($_POST["textColor"], TEXTCOLOR)) {
         $textColor = $_POST["textColor"];
-        setcookie("colorTexto", $textColor, time() + 31536000, "/");
+        setcookie("textColor", $textColor, time() + 31536000, "/");
     }
 }
 

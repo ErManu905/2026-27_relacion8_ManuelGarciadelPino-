@@ -48,31 +48,57 @@ function finCabecera()
 <?php   
 }
 
-function inicioCuerpo($cabecera, $ubicacion = "Inicio")
-{
-    global $acceso;
+function inicioCuerpo($cabecera, $ubicacion = "Inicio") {
+    global $access;
+    $isLogged = $access->hayUsuario();
 ?>
+
     <body>
         <div id="documento">
-
             <header>
                 <h1 id="titulo"><?php echo $cabecera; ?></h1>
             </header>
 
             <div id="barraLogin">
+                <?php if ($isLogged) { ?>
+                    Bienvenido,
+                    <?php echo htmlspecialchars($access->getNombre(), ENT_QUOTES, "UTF-8"); ?>
+                    |
+                    <a href="/aplicacion/acceso/loggout.php">Cerrar sesión</a>
+                <?php } else { ?>
+                    <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
+                <?php } ?>
             </div>
 
             <div id="barraMenu">
                 <ul>
-                    <li><a href="/aplicacion/personalizar/index.php">Inicio</a></li>
-                    <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
+                    <li><a href="/index.php">Inicio</a></li>
+                    <?php if ($isLogged) { ?>
+                        <li>
+                            <a href="/aplicacion/texto/verTextos.php">
+                                Registrar textos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/aplicacion/personalizar/index.php">
+                                Personalización
+                            </a>
+                        </li>
+                        <?php if ($access->puedePermiso(1)) { ?>
+                            <li>
+                                <a href="/aplicacion/personalizar/personalizar.php">
+                                    Cambiar colores
+                                </a>
+                            </li>
+                        <?php } ?>
+                    <?php } ?>
                 </ul>
             </div>
 
             <div id="barraUbicacion">
                 <?php echo $ubicacion; ?>
             </div>
-
+            
             <div>
 <?php
 }
