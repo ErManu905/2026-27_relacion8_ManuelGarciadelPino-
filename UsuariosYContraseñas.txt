@@ -1,0 +1,3 @@
+Usuario: alumno | Contraseña: alum
+Usuario: profesor | Contraseña: profe
+Usuario: vicente | Contraseña: profesor
