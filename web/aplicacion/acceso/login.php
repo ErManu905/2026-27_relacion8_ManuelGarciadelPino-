@@ -2,14 +2,6 @@
 
 require_once(dirname(__FILE__) . "/../../cabecera.php");
 
-// Cargar clases de seguridad
-require_once(RUTABASE . "/scripts/clases/ACLArray.php");
-require_once(RUTABASE . "/scripts/clases/Acceso.php");
-
-// Crear objetos de seguridad
-$acl = new ACLArray();
-$access = new Acceso();
-
 $errorMessage = "";
 
 // Comprobar formulario

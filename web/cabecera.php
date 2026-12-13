@@ -25,9 +25,17 @@ function loadClass($className) {
 
 spl_autoload_register("loadClass");
 
+// Cargar datos de conexión a la base de datos
+require_once(RUTABASE . "/aplicacion/config/acceso_bd.php");
+
 // Crear objetos de seguridad de la aplicación
-$acl = new ACLArray();
+$acl = new ACLBD($servidor, $usuario, $contrasena, $bd);
 $access = new Acceso();
+
+// Comprobar la conexión con la base de datos
+if (!$acl->hayConexion()) {
+    die("No se ha podido conectar con la base de datos.");
+}
 
 // Cargar plantilla
 require_once(RUTABASE . "/aplicacion/plantilla/plantilla.php");

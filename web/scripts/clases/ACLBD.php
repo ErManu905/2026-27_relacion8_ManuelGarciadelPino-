@@ -38,6 +38,14 @@ class ACLBD extends ACLBase
     }
 
     /**
+     * Comprueba si la conexión con MySQL está disponible.
+     */
+    public function hayConexion(): bool
+    {
+        return $this->connectionAvailable && $this->connection !== null;
+    }
+
+    /**
      * Cierra la conexión cuando se destruye el objeto.
      */
     public function __destruct()
